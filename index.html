@@ -74,9 +74,9 @@ body.creator #bottom{bottom:calc(56px + env(safe-area-inset-bottom))}body.creato
 @media (pointer:coarse){#joy{display:block}#jump{display:block}}
 @media (max-height:520px) and (min-width:561px){#side{grid-template-columns:repeat(5,auto);gap:5px}.mbtn{width:52px;min-height:42px;font-size:10.5px;padding:3px 2px}.mbtn svg{width:16px;height:16px}#train,#launch{min-width:104px;min-height:56px;font-size:19px;padding:5px 10px}.big small{font-size:12px}.chip{font-size:14px;padding:3px 9px}#world{font-size:12px;max-width:330px}#joy{width:104px;height:104px}#joy i{width:46px;height:46px;margin:-23px}#jump{width:60px;height:60px;left:calc(max(18px,env(safe-area-inset-left)) + 116px);font-size:13px}#act{bottom:84px}}
 @media (max-width:560px){#side{inset-inline-start:auto;inset-inline-end:8px;grid-template-columns:auto auto auto;gap:5px}#bottom{flex-direction:column}#train,#launch{min-width:124px;min-height:70px;font-size:22px}#act{bottom:212px}.mbtn{width:54px;min-height:46px;font-size:11px}}
-#alt{position:fixed;top:26%;inset-inline:0;text-align:center;z-index:4;pointer-events:none;font-weight:900;font-size:clamp(32px,8.5vw,56px);text-shadow:0 4px 0 #000,0 0 20px #000;display:none}
+#alt{position:fixed;top:30%;inset-inline:0;text-align:center;z-index:4;pointer-events:none;font-size:20px;visibility:hidden;display:none}
 #alt small{display:block;font-size:17px;font-weight:700}
-#fbar{position:fixed;z-index:4;inset-inline-end:14px;top:18%;height:56%;width:64px;display:none;flex-direction:column;align-items:center;gap:6px;pointer-events:none;text-align:center}
+#fbar{position:fixed;z-index:4;inset-inline-end:6px;top:16%;height:52%;width:84px;display:none;flex-direction:column;align-items:center;gap:6px;pointer-events:none;text-align:center}
 #fbar b{font-size:12px;font-weight:900;text-shadow:0 2px 0 #000;line-height:1.1}
 #fbtrack{position:relative;flex:1;width:18px;border-radius:10px;background:#0b0d26cc;border:3px solid var(--line);overflow:visible}
 #fbfill{position:absolute;bottom:0;left:0;right:0;border-radius:8px;background:linear-gradient(#ff5fa2,#c77dff,#3ea0ff)}
@@ -86,7 +86,7 @@ body.creator #bottom{bottom:calc(56px + env(safe-area-inset-bottom))}body.creato
 body.flying #side,body.flying #jump,body.flying #act{display:none!important}
 #warn{position:fixed;inset:0;pointer-events:none;z-index:4}
 #warn i{position:absolute;top:64px;width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:22px solid #ff3355;filter:drop-shadow(0 2px 0 #000);transform:translateX(-50%)}
-#steer{position:fixed;top:calc(26% + 100px);inset-inline:0;text-align:center;z-index:4;pointer-events:none;font-weight:900;font-size:17px;text-shadow:0 2px 0 #000;display:none}
+#steer{position:fixed;top:200px;inset-inline:96px;text-align:center;z-index:4;pointer-events:none;font-weight:900;font-size:14px;text-shadow:0 2px 0 #000;display:none}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:6;overflow:hidden}
 .float{position:absolute;font-weight:900;font-size:22px;color:#fff;text-shadow:0 3px 0 #000;animation:up .9s ease-out forwards}
 @keyframes up{to{transform:translateY(-90px);opacity:0}}
@@ -124,7 +124,7 @@ body.flying #side,body.flying #jump,body.flying #act{display:none!important}
 </div>
 
 <div id="alt"><span id="altv">0</span><small id="altz"></small></div>
-<div id="fbar"><b id="fbnext"></b><div id="fbtrack"><i id="fbfill"></i><span id="fbbest"></span><em id="fbme"></em></div><b id="fbpct" class="n"></b></div>
+<div id="fbar"><b id="fbnext"></b><div id="fbtrack"><i id="fbfill"></i><span id="fbbest"></span><em id="fbme"></em></div><b id="fbpct" class="n"></b><b id="fbalt" style="font-size:12px;color:#ffe14a;width:100%;text-align:center"></b><b id="fbzone" style="font-size:10.5px;font-weight:700;opacity:.85;width:100%;text-align:center"></b></div>
 <div id="warn"></div>
 <button class="big" id="back" style="position:fixed;z-index:6;inset-inline-start:10px;top:42%;background:linear-gradient(#9aa3b5,#5a6278);font-size:18px;min-height:54px;padding:6px 14px">חזרה</button>
 <div id="steer">זוזו ימינה ושמאלה כדי להתחמק מאסטרואידים</div>
@@ -984,7 +984,7 @@ function updFlight(dt,t){
   updBand();
 }
 function flightHUD(){const f=flight,show=f&&(f.ph==='rise'||f.ph==='fall'||f.ph==='peak');document.body.classList.toggle('flying',!!f);$('#fbar').style.display=show?'flex':'none';if(!show){$('#warn').innerHTML='';return}
-  const prog=Math.min(1,skyQ),pc=Math.round(prog*100);$('#fbfill').style.height=pc+'%';$('#fbme').style.bottom=pc+'%';$('#fbbest').style.bottom=Math.min(100,Math.sqrt(S.best[S.w]/goalOf(S.w))*100)+'%';$('#fbpct').textContent=pc+'%';$('#fbnext').textContent=S.w<NW-1?'עד '+W[S.w+1].name:'סוף היקום';
+  const prog=Math.min(1,skyQ),pc=Math.round(prog*100);$('#fbfill').style.height=pc+'%';$('#fbme').style.bottom=pc+'%';$('#fbbest').style.bottom=Math.min(100,Math.sqrt(S.best[S.w]/goalOf(S.w))*100)+'%';$('#fbpct').textContent=pc+'%';$('#fbalt').innerHTML=$('#altv').innerHTML;$('#fbzone').textContent=$('#altz').textContent;$('#fbnext').textContent=S.w<NW-1?'עד '+W[S.w+1].name:'סוף היקום';
   let h='';if(f.ph==='rise'){const w=innerWidth;for(const a of f.asts){const dy=a.position.y-f.y;if(dy<4||dy>80)continue;projV.copy(a.position).project(camera);if(projV.y<.92)continue;const x=Math.max(20,Math.min(w-20,(projV.x+1)/2*w));const k=1-dy/80;h+=`<i style="left:${x}px;opacity:${(.35+k*.65).toFixed(2)};transform:translateX(-50%) scale(${(.7+k*.6).toFixed(2)})"></i>`}}$('#warn').innerHTML=h}
 function finishFlight(){
   const f=flight,altR=f.hit?f.shownAlt:f.alt;
@@ -1333,7 +1333,7 @@ window.__game={chests,setCr(v){crSession=v;hud()},setEv(t){myEv={t,end:now()+6e5
 }
 </script>
 <script>
-window.GAME_BUILD="1797183900";
+window.GAME_BUILD="1797184119";
 (function(){
   let shown=false;
   function show(){if(shown)return;shown=true;const d=document.createElement('div');d.id='updbar';
